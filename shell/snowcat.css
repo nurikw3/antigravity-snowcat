@@ -1,0 +1,120 @@
+/* Composer: one flat card, controls for the model in a quiet row under it */
+[data-testid="agent-input-box"] .surface-composer {
+  background: none !important; box-shadow: none !important; padding: 0; border-radius: 16px;
+}
+[data-testid="agent-input-box"] .surface-composer:not(:has([data-testid="input-box-bottom-toolbar"])) { padding-bottom: 32px; }
+[data-testid="agent-input-box"] .surface-composer > div:has([data-testid="input-box-bottom-toolbar"]) { order: 2; }
+[data-testid="agent-input-box"] [data-testid="input-box-bottom-toolbar"] { padding: 4px 0; }
+[data-testid="agent-input-box"] .surface-composer-card {
+  border-radius: 14px; padding: 2px 4px 4px; border: 1px solid var(--sc-line, #f0f0f01f);
+  box-shadow: 0 1px 2px #0003; transition: border-color .15s;
+}
+[data-testid="agent-input-box"] .surface-composer-card:focus-within { border-color: var(--sc-line-strong, #f0f0f038); }
+[data-testid="agent-input-box"] [aria-label="Message input"] { min-height: 32px; }
+/* sit close to the bottom edge of the window */
+[data-testid="agent-input-box"] { margin-bottom: -14px; }
+[data-testid="holiday-frost-overlay"] { display: none; }
+
+/* Footer: [+] [permissions] ......... [mic] [voice/send]; model sits below the card */
+[data-testid="agent-input-box"] .agy-composer-footer { position: relative; }
+[data-testid="agent-input-box"] .agy-composer-footer > div { display: contents; }
+[data-testid="agent-input-box"] .agy-composer-footer > div:last-of-type > div { margin-left: 0; }
+[data-testid="agent-input-box"] [data-testid="permissions-selector-trigger"] { margin-right: auto; opacity: .75; }
+[data-testid="agent-input-box"] [data-testid="permissions-selector-trigger"]:hover { opacity: 1; }
+[data-testid="agent-input-box"] .agy-composer-footer div:has(> div > div > [data-testid="model-selector-trigger"]) {
+  position: absolute; right: calc(var(--sc-meters, 0px) + 4px); bottom: -37px;
+}
+[data-testid="model-selector-trigger"] > svg:last-child { display: none; }
+[data-testid="agent-input-box"] [data-testid="voice-live-pill"] { background: none; color: inherit; border-radius: 8px; }
+[data-testid="agent-input-box"] [data-testid="voice-live-pill"]:hover { background: var(--sc-hover, #f0f0f014); }
+[data-testid="agent-input-box"] [data-testid="send-button"] { border-radius: 8px !important; background: var(--sc-blue, #4463ff); color: #fff; }
+
+/* Projects: plain names with a chevron, chats aligned under them */
+[data-testid="project-header-icon"],
+[data-testid="project-header"][aria-label$=", This computer"] [data-testid="project-header-machine"] { display: none; }
+[data-testid="project-header-name"] { max-width: none; font-size: 13px; }
+[data-testid="project-header-label"]::after {
+  content: ""; flex: none; width: 5px; height: 5px; margin: 0 0 0 9px;
+  border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg);
+  opacity: .7; transition: transform .15s;
+}
+[data-testid="project-header"][aria-expanded="true"] [data-testid="project-header-label"]::after { transform: translateY(-2px) rotate(135deg); }
+
+.pl-5:has(> div > div > [data-testid="conversation-row-sidebar"]) { padding-left: 0; }
+[data-testid="conversation-row-sidebar"] { padding-left: 8px !important; }
+
+/* The cat sits on the composer itself, so the wallpaper copy is switched off */
+.sc-cat { position: absolute; right: 26px; top: -38px; width: 60px; height: 39px; z-index: 0;
+  cursor: grab; touch-action: none; user-select: none; transform-origin: 24px 100%;
+}
+.sc-cat.out { z-index: 3; will-change: transform; }
+.sc-cat.held { cursor: grabbing; }
+.sc-cat svg { display: block; pointer-events: none; }
+.sc-puff { position: absolute; width: 3px; height: 3px; background: var(--sc-snow, #eaf0ff); pointer-events: none; z-index: 3; }
+/* Twinkling stars: snowcat.js steps their brightness, so only a few pixels are redrawn */
+.sc-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; contain: strict; }
+.sc-sky i { position: absolute; background: var(--sc-star, #f0f0f0); }
+/* The app's falling snow stops its own animation when its layer is not displayed */
+[data-testid="holiday-snow-overlay"] { display: none !important; }
+/* A still drift in the cat's pixels: lies on the card, in front of the cat */
+.sc-snow {
+  position: absolute; left: 13px; right: 13px; top: -11px; height: 12px; z-index: 2; pointer-events: none;
+  background: linear-gradient(var(--sc-snow, #eaf0ff) 9px, var(--sc-snow-low, #d3dff6) 9px);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22336%22 height=%2212%22 viewBox=%220 0 112 4%22 shape-rendering=%22crispEdges%22%3E%3Cpath d=%22M0 0h1v4h-1zM1 0h1v4h-1zM2 0h1v4h-1zM3 0h1v4h-1zM4 0h1v4h-1zM5 0h1v4h-1zM6 1h1v3h-1zM7 1h1v3h-1zM8 1h1v3h-1zM9 1h1v3h-1zM10 1h1v3h-1zM11 1h1v3h-1zM12 1h1v3h-1zM13 1h1v3h-1zM14 1h1v3h-1zM15 0h1v4h-1zM16 0h1v4h-1zM17 0h1v4h-1zM18 0h1v4h-1zM19 0h1v4h-1zM20 0h1v4h-1zM21 0h1v4h-1zM22 0h1v4h-1zM23 1h1v3h-1zM24 1h1v3h-1zM25 1h1v3h-1zM26 1h1v3h-1zM27 2h1v2h-1zM28 2h1v2h-1zM29 2h1v2h-1zM30 2h1v2h-1zM31 3h1v1h-1zM32 3h1v1h-1zM33 3h1v1h-1zM34 3h1v1h-1zM35 3h1v1h-1zM36 2h1v2h-1zM37 2h1v2h-1zM38 2h1v2h-1zM39 2h1v2h-1zM40 2h1v2h-1zM41 1h1v3h-1zM42 1h1v3h-1zM43 1h1v3h-1zM44 1h1v3h-1zM45 1h1v3h-1zM46 1h1v3h-1zM47 1h1v3h-1zM48 1h1v3h-1zM49 1h1v3h-1zM50 1h1v3h-1zM51 1h1v3h-1zM52 2h1v2h-1zM53 2h1v2h-1zM54 1h1v3h-1zM55 1h1v3h-1zM56 1h1v3h-1zM57 1h1v3h-1zM58 1h1v3h-1zM59 1h1v3h-1zM60 0h1v4h-1zM61 0h1v4h-1zM62 0h1v4h-1zM63 0h1v4h-1zM64 0h1v4h-1zM65 0h1v4h-1zM66 0h1v4h-1zM67 0h1v4h-1zM68 0h1v4h-1zM69 0h1v4h-1zM70 0h1v4h-1zM71 0h1v4h-1zM72 1h1v3h-1zM73 1h1v3h-1zM74 1h1v3h-1zM75 1h1v3h-1zM76 2h1v2h-1zM77 2h1v2h-1zM78 2h1v2h-1zM79 2h1v2h-1zM80 2h1v2h-1zM81 2h1v2h-1zM82 2h1v2h-1zM83 1h1v3h-1zM84 1h1v3h-1zM85 1h1v3h-1zM86 1h1v3h-1zM87 1h1v3h-1zM88 1h1v3h-1zM89 1h1v3h-1zM90 1h1v3h-1zM91 2h1v2h-1zM92 2h1v2h-1zM93 2h1v2h-1zM94 2h1v2h-1zM95 2h1v2h-1zM96 2h1v2h-1zM97 3h1v1h-1zM98 3h1v1h-1zM99 3h1v1h-1zM100 2h1v2h-1zM101 2h1v2h-1zM102 2h1v2h-1zM103 2h1v2h-1zM104 2h1v2h-1zM105 1h1v3h-1zM106 1h1v3h-1zM107 1h1v3h-1zM108 0h1v4h-1zM109 0h1v4h-1zM110 0h1v4h-1zM111 0h1v4h-1z%22/%3E%3C/svg%3E") repeat-x 0 0 / 336px 12px;
+  clip-path: polygon(0 100%, 0 9px, 6px 9px, 6px 6px, 15px 6px, 15px 3px, 27px 3px, 27px 0,
+    calc(100% - 27px) 0, calc(100% - 27px) 3px, calc(100% - 15px) 3px, calc(100% - 15px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 9px, 100% 9px, 100% 100%);
+}
+.sc-cat :is(.joy, .shut), .sc-cat.happy .calm, .sc-cat.blink .open { opacity: 0; }
+.sc-cat.happy .joy, .sc-cat.blink .shut { opacity: 1; }
+img[data-sc-wallpaper-cat] { visibility: hidden; }
+
+/* Context and limits */
+.sc-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 7px; border: 0; border-radius: 8px;
+  background: none; color: inherit; font: inherit; font-size: 12px; font-variant-numeric: tabular-nums; cursor: pointer; opacity: .8;
+}
+.sc-btn:hover, .sc-btn[aria-expanded="true"] { background: var(--sc-hover, #f0f0f014); opacity: 1; }
+.sc-btn:focus-visible { outline: 2px solid var(--sc-blue, #4463ff); outline-offset: 1px; }
+.sc-btn svg { width: 16px; height: 16px; transform: rotate(-90deg); }
+.sc-btn circle { fill: none; stroke-width: 2.5; stroke: currentColor; opacity: .22; }
+.sc-btn circle + circle { opacity: 1; stroke: var(--sc-tone, #7d93ff); stroke-linecap: round; transition: stroke-dashoffset .3s; }
+.sc-meters { position: absolute; right: 0; bottom: -37px; display: flex !important; align-items: center; }
+.sc-line { display: block; width: 56px; height: 4px; border-radius: 2px; overflow: hidden; background: var(--sc-track, #ffffff2b); }
+.sc-line b { display: block; height: 100%; border-radius: 2px; background: var(--sc-tone, #7d93ff); transform-origin: 0 50%; transition: transform .3s; }
+.sc-pop {
+  position: fixed; z-index: 9999; width: 340px; padding: 16px; border-radius: 14px; font-size: 13px; line-height: 1.4;
+  background: var(--sc-card, #252525); color: var(--sc-text, #f0f0f0); border: 1px solid var(--sc-line, #f0f0f01f); box-shadow: 0 12px 40px #0007;
+}
+.sc-pop h4 { margin: 0 0 10px; font-size: 13px; font-weight: 500; opacity: .65; }
+.sc-pop section + section { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--sc-line, #f0f0f01f); }
+.sc-row { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+.sc-row span:last-child { opacity: .65; white-space: nowrap; }
+.sc-bar { height: 4px; margin: 6px 0 12px; border-radius: 2px; background: var(--sc-hover, #f0f0f01f); overflow: hidden; }
+.sc-bar i { display: block; height: 100%; border-radius: 2px; background: var(--sc-tone, #7d93ff); }
+.sc-big { font-size: 20px; font-weight: 500; }
+.sc-pop p { margin: 10px 0 0; font-size: 12px; opacity: .65; }
+:root.sc-light {
+  --sc-line: #1212141f; --sc-line-strong: #12121440; --sc-hover: #12121412; --sc-card: #fffdf7; --sc-text: #121214; --sc-blue: #2446e0; --sc-tone: #2446e0;
+  --sc-track: #12121426; --sc-star: #2446e0; --sc-snow: #dbe6fb; --sc-snow-low: #b4c8ee;
+}
+.sc-no-context #sc-context { display: none; }
+/* in a chat there is no project row to line up with, so the model row moves up */
+.surface-composer:not(:has([data-testid="input-box-bottom-toolbar"])) :is(.sc-meters, .agy-composer-footer div:has(> div > div > [data-testid="model-selector-trigger"])) { bottom: -34px !important; }
+/* No space reserved under the last turn */
+[data-testid="conversation-view"] [style*="min-height: calc(75cqh"] { min-height: 0 !important; }
+/* Reply actions sit right under the text */
+[data-testid="turn-cards-container"]:not(:has(*)) { display: none; }
+[data-testid="cascade-system-message-toolbar"] > .pt-3 { padding-top: 0; }
+/* Your messages: one flat neutral grey */
+.agy-user-bubble-frame { padding: 0 !important; background: none !important; border-radius: 12px !important; }
+.agy-user-bubble { border-radius: 12px !important; box-shadow: none !important; padding: 10px 14px !important; }
+body { -webkit-font-smoothing: antialiased; }
+.sc-archive:hover { background: var(--secondary, #ffffff14); color: var(--foreground); }
+.sc-toast {
+  position: fixed; left: 12px; bottom: 56px; z-index: 60; max-width: 340px;
+  display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 10px;
+  background: var(--card, #252525); color: var(--foreground, #f0f0f0); border: 1px solid var(--border, #ffffff1f);
+  font-size: 13px; line-height: 1.35; box-shadow: 0 6px 20px #0000004d;
+}
+.sc-toast button { flex: none; color: var(--link, #9fb0ff); font-weight: 500; cursor: pointer; }
+.sc-toast button:is(:hover, :focus-visible) { text-decoration: underline; }

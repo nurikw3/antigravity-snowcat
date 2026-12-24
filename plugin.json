@@ -1,0 +1,10 @@
+{
+  "name": "antigravity-snowcat",
+  "displayName": "Snowcat",
+  "description": "Quiet dark and light themes with a pixel cat on your composer, plus an optional interface layer: usage meters, a calmer composer and one-click project archiving.",
+  "version": "0.1.0",
+  "logo": "assets/logo.svg",
+  "author": { "name": "nurikw3", "url": "https://github.com/nurikw3" },
+  "homepage": "https://github.com/nurikw3/antigravity-snowcat",
+  "repository": "https://github.com/nurikw3/antigravity-snowcat"
+}
