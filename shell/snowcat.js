@@ -45,6 +45,16 @@ function limits() {
   })).filter((g) => g.items.length);
 }
 
+const modelName = () => box()?.querySelector('[data-testid="model-selector-trigger"]')?.textContent || '';
+const fullest = (g) => Math.max(...g.items.map((x) => x.used));
+
+// The group of the selected model goes first. Groups are matched by the names in their title ("Claude and GPT models").
+function ranked() {
+  const groups = limits(), model = modelName().toLowerCase();
+  const current = groups.find((g) => g.name.toLowerCase().split(/\W+/).some((w) => w.length > 2 && w !== 'and' && !w.startsWith('model') && model.includes(w)));
+  return { current, all: current ? [current, ...groups.filter((g) => g !== current)] : [...groups].sort((a, b) => fullest(b) - fullest(a)) };
+}
+
 async function refresh(maxAge) {
   // Right after launch the app may not be signed in yet, so an unanswered call is retried soon.
   if (!cloud || Date.now() - askedAt < (quota ? maxAge : 1e4)) return;
@@ -92,12 +102,18 @@ const views = {
     return [s, g];
   },
   limits() {
-    const all = limits();
+    const { current, all } = ranked();
     if (!all.length) { const s = el('section'); s.append(el('h4', '', 'Usage limits'), el('div', '', 'Antigravity has not loaded your limits yet.')); return [s]; }
     return all.map((g) => {
-      const s = el('section');
-      s.append(el('h4', '', g.name));
-      for (const b of g.items) s.append(row(b.window === '5h' ? '5 hours' : b.window === 'weekly' ? 'Week' : b.window, [resetText(b.reset), `${b.used}%`].filter(Boolean).join(' · ')), bar(b.used));
+      const s = el('section'), title = el('h4', '', g.name);
+      if (g === current) title.append(el('span', 'sc-tag', 'in use'));
+      s.append(title);
+      for (const b of g.items) {
+        const line = row(b.window === '5h' ? '5 hours' : b.window === 'weekly' ? 'Week' : b.window, `${b.used}% used`);
+        line.classList.add('sc-limit');
+        if (b.used && b.reset) line.firstChild.append(el('small', '', resetText(b.reset)));
+        s.append(line, bar(b.used));
+      }
       return s;
     });
   },
@@ -106,7 +122,7 @@ const views = {
 function close() { open?.pop.remove(); open?.btn.setAttribute('aria-expanded', 'false'); open = null; }
 
 function toggle(name, btn) {
-  const same = open?.name === name;
+  const same = open?.btn === btn;
   close();
   if (same) return;
   if (name === 'limits') refresh(15e3);
@@ -127,7 +143,7 @@ function button(id, name, host) {
   if (b && b.parentElement === host) return b;
   if (open?.btn === b) close();
   b?.remove();
-  b = el('button', 'sc-btn');
+  b = el('button', `sc-btn sc-${name}`);
   b.id = id; b.type = 'button';
   b.setAttribute('aria-expanded', 'false');
   b.innerHTML = (name === 'context' ? '<i class="sc-line"><b></b></i>' : `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="8" r="6.5" stroke-dasharray="${RING}"/></svg>`) + '<span></span>';
@@ -147,6 +163,20 @@ function paint(b, used, label) {
   b.style.setProperty('--sc-tone', tone(used || 0) || '');
   b.title = label;
   b.setAttribute('aria-label', label);
+}
+
+function others(b, name, rest) {
+  const key = JSON.stringify([name, rest.map((g) => [g.name, fullest(g)])]);
+  if (b.dataset.others === key) return;
+  b.dataset.others = key;
+  for (const old of b.querySelectorAll('.sc-name, .sc-other')) old.remove();
+  if (name) b.querySelector('svg').after(el('span', 'sc-name', name));
+  // Kept before the percentage in the markup (paint writes to the last child) and placed after it in CSS.
+  for (const g of rest) {
+    const o = el('span', 'sc-other', `${g.name.split(' ')[0]} ${fullest(g)}%`);
+    if (fullest(g) >= 75) o.classList.add(fullest(g) >= 90 ? 'sc-high' : 'sc-warn');
+    b.lastChild.before(o);
+  }
 }
 
 function tick() {
@@ -169,8 +199,12 @@ function tick() {
     const c = context();
     footer.classList.toggle('sc-no-context', !c);
     paint(button('sc-context', 'context', meters), c?.pct, c ? `Context: ${Math.round(c.pct)}% used, ${compact(c.max - c.used)} of ${compact(c.max)} left` : 'Context: empty so far');
-    const top = limits().flatMap((g) => g.items).sort((x, y) => y.used - x.used)[0];
-    paint(button('sc-limits', 'limits', meters), top?.used, top ? `Usage limits: fullest is at ${top.used}%` : 'Usage limits');
+    // The ring belongs to the model named beside it; the other group follows as quiet text.
+    const { current, all } = ranked(), [first, ...rest] = all, b = button('sc-limits', 'limits', meters);
+    const say = (g) => `${g.name}: ${fullest(g)}% used`;
+    paint(b, first && fullest(first), first ? all.map(say).join('. ') : 'Usage limits');
+    others(b, first && !current ? first.name.split(' ')[0] : '', rest);
+    meters.classList.toggle('sc-tight', surface.offsetWidth < 560);
     footer.style.setProperty('--sc-meters', meters.offsetWidth + 'px');
   }
 }
@@ -185,8 +219,9 @@ function look() {
   if (document.hidden) return;
   const cat = document.querySelector('.sc-cat');
   const intact = cat && document.getElementById('sc-context') && document.getElementById('sc-limits');
-  if (intact && seen === location.pathname && Date.now() - fullAt < 3000) return;
-  seen = location.pathname;
+  const now = location.pathname + modelName();
+  if (intact && seen === now && Date.now() - fullAt < 3000) return;
+  seen = now;
   fullAt = Date.now();
   tick();
 }

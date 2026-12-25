@@ -78,6 +78,13 @@ img[data-sc-wallpaper-cat] { visibility: hidden; }
 .sc-btn svg { width: 16px; height: 16px; transform: rotate(-90deg); }
 .sc-btn circle { fill: none; stroke-width: 2.5; stroke: currentColor; opacity: .22; }
 .sc-btn circle + circle { opacity: 1; stroke: var(--sc-tone, #7d93ff); stroke-linecap: round; transition: stroke-dashoffset .3s; }
+/* the other model group: quieter, set apart by a thin line, dropped when the composer is narrow */
+.sc-other { order: 1; padding-left: 8px; margin-left: 2px; border-left: 1px solid var(--sc-line-strong, #f0f0f033); line-height: 1.1; opacity: .75; }
+.sc-warn { color: #f2c063; }
+.sc-high { color: #ff7a70; }
+:root.sc-light .sc-warn { color: #7a4f00; opacity: 1; }
+:root.sc-light .sc-high { color: #b3261e; opacity: 1; }
+.sc-tight .sc-other { display: none; }
 .sc-meters { position: absolute; right: 0; bottom: -37px; display: flex !important; align-items: center; }
 .sc-line { display: block; width: 56px; height: 4px; border-radius: 2px; overflow: hidden; background: var(--sc-track, #ffffff2b); }
 .sc-line b { display: block; height: 100%; border-radius: 2px; background: var(--sc-tone, #7d93ff); transform-origin: 0 50%; transition: transform .3s; }
@@ -89,6 +96,9 @@ img[data-sc-wallpaper-cat] { visibility: hidden; }
 .sc-pop section + section { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--sc-line, #f0f0f01f); }
 .sc-row { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
 .sc-row span:last-child { opacity: .65; white-space: nowrap; }
+.sc-limit small { margin-left: 8px; font-size: 12px; opacity: .6; }
+.sc-row.sc-limit span:last-child { opacity: 1; }
+.sc-tag { margin-left: 8px; padding: 1px 7px; border-radius: 99px; background: var(--sc-hover, #f0f0f01f); font-size: 11px; }
 .sc-bar { height: 4px; margin: 6px 0 12px; border-radius: 2px; background: var(--sc-hover, #f0f0f01f); overflow: hidden; }
 .sc-bar i { display: block; height: 100%; border-radius: 2px; background: var(--sc-tone, #7d93ff); }
 .sc-big { font-size: 20px; font-weight: 500; }

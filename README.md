@@ -51,7 +51,7 @@ node ~/.gemini/config/plugins/antigravity-snowcat/shell/install.mjs --remove
 
 **The cat.** Click it and it hops. Click three times and it does a flip. Pick it up, throw it, and it lands in the snow and walks back to its place. Left alone it blinks, smiles and goes for short walks. It stops when the window is in the background, and with Reduce Motion on it only moves when you touch it.
 
-**Context and limits.** The line shows how full the chat is, the ring shows your fullest usage limit. Click either one for the breakdown and reset times.
+**Context and limits.** The line shows how full the chat is, and the ring shows the fullest limit for the model you have selected. The other model group (Gemini, or Claude with GPT) sits next to it in quieter text. Click the line or the ring for the breakdown and reset times.
 
 ![Opening the context and usage limit panels](docs/meters.gif)
 
